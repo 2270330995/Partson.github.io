@@ -58,7 +58,7 @@ export default async function ProjectDetailPage({ params }) {
           fill
           className="object-cover object-center"
           priority
-          unoptimized
+          unoptimized={project.image.endsWith(".svg")}
         />
       </div>
 

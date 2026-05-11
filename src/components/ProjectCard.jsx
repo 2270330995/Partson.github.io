@@ -46,7 +46,7 @@ export function ProjectCard({ project }) {
             fill
             className="object-cover object-center"
             sizes="(max-width: 768px) 100vw, 33vw"
-            unoptimized
+            unoptimized={project.image.endsWith(".svg")}
           />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-5">

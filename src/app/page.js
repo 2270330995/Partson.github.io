@@ -1,6 +1,5 @@
 import { Hero } from "@/components/Hero";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
-import { AboutPreview } from "@/components/AboutPreview";
 import { ContactSection } from "@/components/ContactSection";
 import { SectionReveal } from "@/components/SectionReveal";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -44,7 +43,6 @@ export default function Home() {
           ))}
         </ul>
       </SectionReveal>
-      <AboutPreview />
       <div className="pb-8 pt-4">
         <ContactSection />
       </div>

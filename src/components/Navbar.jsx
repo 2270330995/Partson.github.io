@@ -8,8 +8,6 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
-  { href: "/notes", label: "Notes" },
-  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 

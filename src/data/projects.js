@@ -23,80 +23,64 @@
 /** @type {Project[]} */
 export const PROJECTS = [
   {
-    title: "Study Flow",
-    slug: "study-flow",
-    shortDescription: "A calm planner for deep work sessions.",
+    title: "MadMeals",
+    slug: "madmeals",
+    shortDescription:
+      "AI-assisted meal planning for UW–Madison dining halls based on your goals.",
     summaryLight:
-      "Focused on clarity, gentle defaults, and a UI that stays out of the way so you can settle into work without friction.",
+      "MadMeals helps UW–Madison students turn real dining hall menus into personalized meal plans. Enter goals like high protein, vegetarian, low calorie, or quick meals, and get AI-powered recommendations based on what’s actually being served on campus today.",
     summaryDark:
-      "Explored client-side state for timers, persistence patterns, and how to keep long-running sessions reliable without a backend.",
+      "Connects live menu data across halls (Rheta’s, Gordon’s, Carson’s, and more), applies nutritional constraints behind the scenes, and serves the app from Cloud Run so classmates can try it without setup.",
     fullDescription:
-      "Study Flow is a small planning surface for students who want structure without noise. The light experience centers on typography, spacing, and predictable flows. Under the hood it experiments with local persistence and composable UI primitives you can extend later.",
-    image: "/images/study-flow.svg",
-    tags: ["Product", "UI", "Productivity"],
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    githubUrl: "https://github.com",
-    demoUrl: "https://example.com",
-    mode: "both",
-    featured: true,
-    year: 2025,
-  },
-  {
-    title: "Campus Map Notes",
-    slug: "campus-map-notes",
-    shortDescription: "Friendly overlays for places you actually go.",
-    summaryLight:
-      "Designed around legibility, approachable map markers, and quick scanning so busy days feel a little more human.",
-    summaryDark:
-      "Implemented map layering, coordinate transforms, and lightweight caching to keep interactions smooth on mid-tier phones.",
-    fullDescription:
-      "A prototype that layers personal notes onto a familiar campus map. The daylight presentation prioritizes readability and calm hierarchy. The midnight view leans into how data is grouped, how markers resolve collisions, and where the rendering pipeline can stay lean.",
-    image: "/images/campus-map.svg",
-    tags: ["Maps", "Mobile-first"],
-    stack: ["React", "MapLibre", "JavaScript"],
-    githubUrl: "https://github.com",
-    demoUrl: undefined,
-    mode: "light",
-    featured: true,
-    year: 2024,
-  },
-  {
-    title: "Telemetry Sandbox",
-    slug: "telemetry-sandbox",
-    shortDescription: "A tiny playground for structured logs.",
-    summaryLight:
-      "Kept the surface minimal: readable timelines and plain language so debugging feels less intimidating for newcomers.",
-    summaryDark:
-      "Stress-tested batching, schema evolution, and safe defaults when payloads grow—useful when you are learning systems work.",
-    fullDescription:
-      "Telemetry Sandbox is a learning project for capturing structured events in the browser and inspecting them locally. In Soft Studio it reads like a gentle debugging journal. In Midnight Lab it is a place to experiment with batching, backpressure, and how schemas drift over time.",
-    image: "/images/telemetry.svg",
-    tags: ["Systems", "DX"],
-    stack: ["JavaScript", "Web APIs"],
-    githubUrl: "https://github.com",
-    demoUrl: "https://example.com",
-    mode: "dark",
-    featured: true,
-    year: 2025,
-  },
-  {
-    title: "Recipe Ledger",
-    slug: "recipe-ledger",
-    shortDescription: "Cooking notes with a dependable rhythm.",
-    summaryLight:
-      "Built for home cooks who want dependable steps, warm visuals, and a layout that reads well at arm’s length in the kitchen.",
-    summaryDark:
-      "Modeled ingredient scaling as pure functions and documented edge cases so the math stays predictable as servings change.",
-    fullDescription:
-      "Recipe Ledger captures the meals you return to. The interface favors large type, resilient spacing, and quiet hierarchy. Technically it focuses on deterministic scaling, accessible controls, and a component model that keeps each recipe self-contained.",
-    image: "/images/recipe-ledger.svg",
-    tags: ["Accessibility", "Content"],
-    stack: ["React", "CSS"],
+      "MadMeals helps UW–Madison students eat well on campus without spreadsheet energy. You share nutritional targets, dietary needs, or cravings in a prompt, choose quick goal chips when you want a shortcut, and the app builds a meal plan from what’s actually being served today. It’s built for the rhythm of dining halls—fast decisions between classes—not for cooking at home. Try the live app and see how it handles your goals against the menus you already walk past every day.",
+    image: "/images/MadMeals.png",
+    tags: ["UW–Madison", "Dining", "AI"],
+    stack: [
+      "Flask",
+      "Quart",
+      "Python 3.11+",
+      "LangChain",
+      "Gemini (LLM)",
+      "Nutrislice API",
+      "Docker",
+      "Redis (optional)",
+      "Gunicorn/Hypercorn",
+    ],
     githubUrl: undefined,
-    demoUrl: undefined,
+    demoUrl: "https://madmeals-app-1032514960550.us-central1.run.app/",
     mode: "both",
-    featured: false,
-    year: 2023,
+    featured: true,
+    year: 2025,
+  },
+  {
+    title: "Madison Meal Spinner",
+    slug: "mealspinner",
+    shortDescription:
+      "Decide where to eat at UW–Madison: filter by budget, distance, and cuisine, then spin for a random pick from a local dining catalog.",
+    summaryLight:
+      "A campus-area dining picker that helps students decide where to eat without overthinking. Users can filter restaurants by budget, distance, and cuisine, then let a spinner randomly choose from matching options. The app also supports saved history, favorite restaurants, full catalog browsing, and detailed restaurant pages.",
+    summaryDark:
+      "Filters constrain a static in-app catalog (budget, distance, cuisine), then a random selector chooses among matches—simple data flow with predictable inputs. History and favorites persist picks and preferences across sessions, while catalog and detail routes separate list browsing from per-venue deep dives. Built with React 19, React Router v7, and strict TypeScript so the surface stays maintainable as features grow.",
+    fullDescription:
+      "Madison Meal Spinner is a web app for UW–Madison students and anyone eating around campus who wants a faster answer to “where should we go?” On Home you set budget, distance, and optional cuisine filters. The app pulls matching dining options from a local catalog (no live API hunt in the moment), then a spinner randomly selects one so you can commit without endless debate.\n\nBeyond the spin, you can save picks to History, favorite restaurants you want to return to, browse the full catalog when you’re in explorer mode, and open detailed info for each spot when you need hours, vibe, or constraints at a glance. The stack is a modern React + Vite + TypeScript setup with Tailwind and React Bootstrap for layout and polish.",
+    image: "/images/MealSpinner.png",
+    tags: ["React", "Vite", "UI", "TypeScript"],
+    stack: [
+      "React 19",
+      "React Router v7",
+      "Vite 8",
+      "TypeScript 5.9",
+      "Tailwind CSS v4",
+      "React Bootstrap",
+      "Lucide React",
+      "Vitest",
+      "ESLint + Prettier",
+    ],
+    githubUrl: undefined,
+    demoUrl: "https://cs571-s26.github.io/p91/",
+    mode: "both",
+    featured: true,
+    year: 2025,
   },
 ];
 
