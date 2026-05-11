@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Daylight Studio (default) */
+:root {
+  --page: #f4f1ea;
+  --surface: #fdfbf7;
+  --surface-elevated: #ffffff;
+  --fg: #2c2925;
+  --fg-muted: #5c5650;
+  --border: rgba(44, 41, 37, 0.1);
+  --accent: #5c7d8a;
+  --accent-soft: rgba(92, 125, 138, 0.14);
+  --on-accent: #fdfbf7;
+  --ring: rgba(92, 125, 138, 0.35);
+  --shadow: 0 12px 40px rgba(44, 41, 37, 0.06);
+  --shadow-hover: 0 18px 48px rgba(44, 41, 37, 0.09);
+}
+
+/* Midnight Lab */
+.dark {
+  --page: #171c24;
+  --surface: #1e2430;
+  --surface-elevated: #252c3a;
+  --fg: #e8e4df;
+  --fg-muted: #9c968f;
+  --border: rgba(232, 228, 223, 0.08);
+  --accent: #8b9dc9;
+  --accent-soft: rgba(139, 157, 201, 0.12);
+  --on-accent: #12161d;
+  --ring: rgba(139, 157, 201, 0.45);
+  --shadow: 0 14px 42px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 20px 52px rgba(0, 0, 0, 0.34);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+  --shadow-card-hover: var(--shadow-hover);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--page);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--surface-elevated);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
